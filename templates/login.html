@@ -2,7 +2,7 @@
 
 {% block content %}
 <h2>Log in</h2>
-<form method="'post" action="{{ url_for('user') }}" enctype="multipart/form-data">
+<form method="'post" action="{{ url_for('index') }}" enctype="multipart/form-data">
     {{ form.hidden_tag() }}
     {{ form.username.label }}<br>
     {{ form.username() }}<br><br>
