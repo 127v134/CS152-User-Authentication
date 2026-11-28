@@ -2,5 +2,5 @@
 venv/
 __pycache__/
 *.pyc
-app.py
+app_archived.py
 instance/

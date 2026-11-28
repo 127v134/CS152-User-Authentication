@@ -15,7 +15,7 @@ class RegistrationForm(FlaskForm):
     username = StringField('Username', validators=[InputRequired(), Length(min=username_min_length, max=username_max_length)])
     email = StringField('Email', validators=[InputRequired(), Email(message="Error with email address")])
     password = PasswordField('Password', validators=[InputRequired(), Length(min=pwd_min_length, max=pwd_max_length)])
-    confirm_password = PasswordField('Confirm Password', validators=[InputRequired(), EqualTo(password, message="Passwords should match")])
+    confirm_password = PasswordField('Confirm Password', validators=[InputRequired(), EqualTo('password', message="Passwords should match")])
     submit = SubmitField('Register')
 
 class LoginForm(FlaskForm):
