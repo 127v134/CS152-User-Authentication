@@ -24,4 +24,4 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Log in')
 
 class MFAVerifyForm(FlaskForm):
-    pass
+    challenge_input = StringField('One time PIN', validators=[InputRequired()])
