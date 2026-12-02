@@ -2,5 +2,6 @@
 
 {% block content %}
 <h2>User</h2>
-<p>Back to Index: <a href="{{ url_for('index') }}">here</a></p>
+<p>Welcome {{ current_user.username }}.</p>
+<p>Back to Index: <a href="{{ url_for('main.index') }}">here</a></p>
 {% endblock %}
