@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
-from wtforms.validators import ValidationError, InputRequired, Length, Email, EqualTo
+from wtforms.validators import ValidationError, InputRequired, Length, Email, EqualTo, Regexp
 
 #variables
 username_min_length = 1
@@ -9,7 +9,7 @@ pwd_min_length = 12
 pwd_max_length = 255
 email_max_length = 100
 role_max_length = 15
-mfa_s_max_length = 100
+mfa_challenge_length = 6
 
 class RegistrationForm(FlaskForm):
     username = StringField('Username', validators=[InputRequired(), Length(min=username_min_length, max=username_max_length)])
@@ -24,4 +24,4 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Log in')
 
 class MFAVerifyForm(FlaskForm):
-    challenge_input = StringField('One time PIN', validators=[InputRequired()])
+    challenge_input = StringField('One time PIN', validators=[InputRequired(), Regexp(regex=r"d{6}", message="Put in 6 digits"), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
