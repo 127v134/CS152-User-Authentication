@@ -49,9 +49,11 @@ def create_app(config_class=Config):
     from . import models # noqa: F401 (registers User model & user_loader)
     from .auth import auth_bp
     from .main import main_bp
+    from .mfa import mfa_bp
 
     app.register_blueprint(auth_bp) # /register, /login, /logout
     app.register_blueprint(main_bp) # /, /user, /admin
+    app.register_blueprint(mfa_bp) # /mfa/setup, /mfa/verify
 
 
     # Blueprints get registered here as they are built

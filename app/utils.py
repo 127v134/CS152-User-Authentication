@@ -1,5 +1,9 @@
 from urllib.parse import urlsplit
 
+# One message for every login failure, so attacker can't tell a wrong password from 
+# unknown username from a locked account
+LOGIN_ERROR = "Invalid username or password, or the account is temporarily locked."
+
 
 def is_safe_redirect(target):
     """True only for a same-site relative path such as '/admin'.

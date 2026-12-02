@@ -1,6 +1,9 @@
-﻿.env
+﻿.env*
 venv/
 __pycache__/
 *.pyc
 app_archived.py
 instance/
+
+# allow the example env file
+!.env.example

@@ -8,7 +8,8 @@ from forms import LoginForm, RegistrationForm # same import path __init__.py use
 
 from . import db
 from .models import User
-from .utils import is_safe_redirect
+from .utils import LOGIN_ERROR, is_safe_redirect
+from .mfa import begin_challenge
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -88,6 +89,11 @@ def login():
         if not user.check_password(password):
             user.register_failed_attempt()  # locks the account after 5 failures
             return _login_failed(form)
+
+        if user.mfa_enabled:
+            # Password is correct, but user is not logged in until authenticator code is verified
+            # Failed attempt counts are not reset so guessing codes hits the same lockout
+            return begin_challenge(user, request.args.get("next"))
 
         user.reset_failed_attempts()
         session.clear()     # new session on login prevents session fixation
