@@ -1,3 +1,8 @@
 h1 {
-    color:red
+    color:white
+}
+.top-border {
+    background-color: black;
+    text-align: center;
+    border-style: outset;
 }
