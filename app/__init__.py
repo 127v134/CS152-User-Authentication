@@ -15,7 +15,7 @@ talisman = Talisman()
 
 login_manager.login_view = "auth.login" # where @login_required sends anonymous users
 login_manager.session_protection = "strong"
-
+login_manager.login_message_category = "error"
 
 def create_app(config_class=Config):
     app = Flask(__name__, template_folder='templates')
@@ -47,53 +47,16 @@ def create_app(config_class=Config):
     )
 
     from . import models # noqa: F401 (registers User model & user_loader)
+    from .auth import auth_bp
+    from .main import main_bp
+
+    app.register_blueprint(auth_bp) # /register, /login, /logout
+    app.register_blueprint(main_bp) # /, /user, /admin
+
 
     # Blueprints get registered here as they are built
     # e.g.: from .auth import auth_bp
     #   	app.register_blueprint(auth_bp)
-
-    #routes
-    @app.route("/")
-    def index():
-        return render_template("index.html")
-
-    @app.route('/login', methods=['GET', 'POST'])
-    def login():
-        form = LoginForm()
-        if form.validate_on_submit():
-            username = form.username.data
-            password = form.password.data
-            """user = User.query.filter_by(username=username).first()
-
-            if user and check_password_hash(user.password, password):
-                login_user(user)
-                return redirect(url_for("index"))
-            else:
-                redirect(url_for("index"))"""
-        return render_template("login.html", form=form)
-
-    @app.route('/register', methods=['GET', 'POST'])
-    def register():
-        form = RegistrationForm()
-        if form.validate_on_submit():
-            email = form.email.data
-            username = form.username.data
-            password = form.password.data
-            """hashed_password = generate_password_hash(password)
-            new_user = User(username=username, hashed_password=hashed_password, email=email, role='User')
-            db.session.add(new_user)
-            db.session.commit()"""
-        
-        return render_template("register.html", form=form)
-
-    @app.route('/user', methods=['GET', 'POST'])
-    def user():
-        return render_template("userPage.html")
-
-    @app.route('/admin', methods=['GET', 'POST'])
-    def admin():
-        return render_template("adminPage.html")
-
 
     with app.app_context():
         try:

@@ -2,6 +2,13 @@
 
 {% block content %}
 <h2>Index</h2>
-<p>Log in: <a href="{{ url_for('login') }}">here</a></p>
-<p>Register: <a href="{{ url_for('register') }}">here</a></p>
+{% if current_user.is_authenticated %}
+<p>Go to your page: <a href="{{url_for('main.user') }}">here</a></p>
+{% if current_user.role == 'admin' %}
+<p>Admin page: <a href="{{ url_for('main.admin') }}">here</a></p>
+{% endif %}
+{% else %}
+<p>Log in: <a href="{{ url_for('auth.login') }}">here</a></p>
+<p>Register: <a href="{{ url_for('auth.register') }}">here</a></p>
+{% endif %}
 {% endblock %}

@@ -2,5 +2,6 @@
 
 {% block content %}
 <h2>Admin</h2>
-<p>Back to Index: <a href="{{ url_for('index') }}">here</a></p>
-{% endblcok %}
+<p>Welcome {{ current_user.username }}. You are logged in as an administrator.</p>
+<p>Back to Index: <a href="{{ url_for('main.index') }}">here</a></p>
+{% endblock %}

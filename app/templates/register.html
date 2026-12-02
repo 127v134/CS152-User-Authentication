@@ -2,18 +2,26 @@
 
 {% block content %}
 <h2>Register</h2>
-<form method="post" action="{{ url_for('user') }}" enctype="multipart/form-data">
+<form method="post" action="{{ url_for('auth.register') }}">
     {{ form.hidden_tag() }}
     {{ form.username.label }}<br>
-    {{ form.username() }}<br><br>
+    {{ form.username(autocomplete="username") }}<br>
+    {% for error in form.username.errors %}<small class="error">{{ error }}</small><br>{% endfor %}
+    <br>
     {{ form.email.label }}<br>
-    {{ form.email() }}<br><br>
+    {{ form.email(autocomplete="email") }}<br><br>
+    {% for error in form.email.errors %}<small class="error">{{ error }}</small><br>{% endfor %}
+    <br>
     {{ form.password.label }}<br>
-    {{ form.password() }}<br><br>
+    {{ form.password(autocomplete="new-password") }}<br><br>
+    {% for error in form.password.errors %}<small class="error">{{ error }}</small><br>{% endfor %}
+    <br>
     {{ form.confirm_password.label }}<br>
-    {{ form.confirm_password() }}<br><br>
+    {{ form.confirm_password(autocomplete="new-password") }}<br>
+    {% for error in form.confirm_password.errors %}<small class="error">{{ error }}</small><br>{% endfor %}
+    <br>
     {{ form.submit() }}
 </form>
-<p>Log in here if you don't have an account: <a href="{{ url_for('login') }}">Log in</a></p>
-<p>Back to Index: <a href="{{ url_for('index') }}">here</a></p>
+<p>Log in here if you don't have an account: <a href="{{ url_for('auth.login') }}">Log in</a></p>
+<p>Back to Index: <a href="{{ url_for('main.index') }}">here</a></p>
 {% endblock %}
