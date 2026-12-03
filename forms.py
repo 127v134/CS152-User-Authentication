@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField
+from wtforms import StringField, PasswordField, SubmitField, IntegerField
 from wtforms.validators import ValidationError, InputRequired, Length, Email, EqualTo, Regexp
 
 #variables
@@ -24,5 +24,5 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Log in')
 
 class MFAVerifyForm(FlaskForm):
-    code = StringField('One time PIN', validators=[InputRequired(), Regexp(regex=r"d{6}", message="Put in 6 digits"), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
+    code = IntegerField('One time PIN', validators=[InputRequired(), Regexp(regex=r"d{6}", message="Put in 6 digits"), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
     submit = SubmitField('Submit')
