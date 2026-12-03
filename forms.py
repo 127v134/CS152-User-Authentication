@@ -24,5 +24,5 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Log in')
 
 class MFAVerifyForm(FlaskForm):
-    code = IntegerField('One time PIN', validators=[InputRequired(), Regexp(regex=r"d{6}", message="Put in 6 digits"), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
+    code = IntegerField('One time PIN', validators=[InputRequired(), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
     submit = SubmitField('Submit')
