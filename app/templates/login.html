@@ -14,7 +14,7 @@
     {% for error in form.password.errors %}<small class="error">{{ error }}</small><br>{% endfor %}
 
     <br>
-    {{ form.submit() }}
+    {{ form.submit(class_="button") }}
     
 </form>
 <p>Register here if you don't have an account: <a href="{{ url_for('auth.register') }}">Register</a></p>
