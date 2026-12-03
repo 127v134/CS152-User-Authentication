@@ -9,7 +9,7 @@ pwd_min_length = 12
 pwd_max_length = 255
 email_max_length = 100
 role_max_length = 15
-mfa_challenge_length = 6
+mfa_challenge_length = 7
 
 class RegistrationForm(FlaskForm):
     username = StringField('Username', validators=[InputRequired(), Length(min=username_min_length, max=username_max_length)])
