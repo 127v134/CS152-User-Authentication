@@ -2,7 +2,7 @@
 import time
 
 import pyotp
-from flask import Blueprint, flash, make_response, redirect, render_template, session, url_for
+from flask import Blueprint, flash, make_response, redirect, render_template, session, url_for, request
 from flask_login import current_user, login_required, login_user
 
 from forms import MFAVerifyForm # same import path as auth.py
@@ -84,6 +84,7 @@ def setup():
 
     secret = _pending_secret(current_user)
     form = MFAVerifyForm()
+    status = 200
     
     if form.validate_on_submit():
         if verify_code(secret, form.code.data):
@@ -93,8 +94,11 @@ def setup():
             return redirect(url_for("main.user"))
         
         flash("Invalid. Check your authenticator app and try again", "error")
-    return _no_store(render_template("mfa_setup.html", form=form, secret=_format_secret(secret)))
+        status = 400
+    elif request.method == "POST":
+        status = 400    
 
+    return _no_store(render_template("mfa_setup.html", form=form, secret=_format_secret(secret)), status=status,)
 
 @mfa_bp.route("/mfa/verify", methods=["GET", "POST"])
 def verify():

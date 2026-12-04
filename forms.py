@@ -9,10 +9,6 @@ pwd_min_length = 12
 pwd_max_length = 255
 email_max_length = 100
 role_max_length = 15
-<<<<<<< HEAD
-mfa_s_max_length = 100
-=======
->>>>>>> 22aa0439b5625f5cca46360d2226eeae41df0b8d
 mfa_challenge_length = 6
 
 class RegistrationForm(FlaskForm):
@@ -28,4 +24,5 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Log in')
 
 class MFAVerifyForm(FlaskForm):
-    challenge_input = StringField('One time PIN', validators=[InputRequired(), Regexp(regex=r"d{6}", message="Put in 6 digits"), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
+    code = StringField('One time PIN', validators=[InputRequired(), Regexp(regex=r"^\d{6}$", message="Put in 6 digits"), Length(min=mfa_challenge_length, max=mfa_challenge_length)])
+    submit = SubmitField('Verify')
