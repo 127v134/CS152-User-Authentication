@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Set up two-factor authentication</h2>
+<ol>
+    <li>Open an authenticator app (Google Authenticator, Microsoft Authenticator, Authy, etc.)</li>
+    <li>Choose <strong>Enter a setup key</strong> (or "manual entry"). Account name: {{ current_user.username }}. Key type: time-based.</li>
+    <li>Type the key below, then enter a 6-digit code the app shows to confirm.</li>
+</ol>
+<p>Setup key: <code>{{ secret }}</code></p>
+<p><small>Keep this key private. Anyone who has it can generate your codes.</small></p>
+<form method="post" action="{{ url_for('mfa.setup') }}">
+    {{ form.hidden_tag() }}
+    {{ form.code.label }}<br>
+    {{ form.code() }}<br>
+    {% for error in form.code.errors %}<small class="error">{{ error }}</small><br>{% endfor %}
+    <br>
+    {{ form.submit() }}
+</form>
+<p>Back to your page: <a href="{{ url_for('main.user') }}">here</a></p>
+{% endblock %}

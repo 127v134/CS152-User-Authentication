@@ -1,7 +1,10 @@
-﻿.env
+﻿﻿.env
 .vscode/
 venv/
 __pycache__/
 *.pyc
-app_archived.py
+.vscode
 instance/
+
+# allow the example env file
+!.env.example

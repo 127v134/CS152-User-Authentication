@@ -18,7 +18,7 @@ login_manager.session_protection = "strong"
 login_manager.login_message_category = "error"
 
 def create_app(config_class=Config):
-    app = Flask(__name__, template_folder='templates')
+    app = Flask(__name__, template_folder='templates', static_folder='static', static_url_path='/')
     app.config.from_object(config_class)
 
     db.init_app(app)
@@ -49,9 +49,11 @@ def create_app(config_class=Config):
     from . import models # noqa: F401 (registers User model & user_loader)
     from .auth import auth_bp
     from .main import main_bp
+    from .mfa import mfa_bp
 
     app.register_blueprint(auth_bp) # /register, /login, /logout
     app.register_blueprint(main_bp) # /, /user, /admin
+    app.register_blueprint(mfa_bp) # /mfa/setup, /mfa/verify
 
 
     # Blueprints get registered here as they are built

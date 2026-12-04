@@ -3,5 +3,10 @@
 {% block content %}
 <h2>User</h2>
 <p>Welcome {{ current_user.username }}.</p>
+{% if current_user.mfa_enabled %}
+<p>Two-factor authentication: <strong>enabled</strong></p>
+{% else %}
+<p>Two-factor authentication: <strong>not enabled</strong>. <a href="{{ url_for('mfa.setup') }}">Set it up</a></p>
+{% endif %}
 <p>Back to Index: <a href="{{ url_for('main.index') }}">here</a></p>
 {% endblock %}
