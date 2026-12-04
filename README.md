@@ -11,31 +11,31 @@ A Flask web application focused on secure user authentication and various web se
 ## Security features:
 | Feature | How it works |
 |---|---|
-| Password hashing |  
-|Role-based access control |
-| Multi-factor authentication (TOTP) |
-| Encryption at rest |
-| CSRF protection |
-| Session security |
-| Brute-force protection |
-| Security headers |
-| SQL injection |
-| Safe redirects |
-| Secret handling |
+| Password hashing | Werkzeug scrypt hashes with a per-user salt. Plaintext passwords are not stored |
+|Role-based access control | ```role``` (```user```/ ```admin```) and a ```@role_required``` decorator. ```/admin``` is admin-only |
+| Multi-factor authentication (TOTP) | Time-based one-time passwords with PyOTP, works with Google Authenticator, Microsoft Authenticator, and Authy |
+| Encryption at rest | MFA secrets are encrypted with Fernet (```cryptography```) before they are saved to the database |
+| CSRF protection | Flask-WTF ```CSRFProtect``` on every POST request, plus tokens in all forms |
+| Session security | HttpOnly and SameSite cookies, secure cookies in production, 30 minute timeout, fresh session on login |
+| Brute-force protection | Account locks for 15 minutes after 5 failed password or MFA attempts |
+| Security headers | Flask-Talisman: Content Security Policy, X-Frame-Options, and more. HTTPS is forced in production |
+| SQL injection | SQLAlchemy ORM with parameterized queries |
+| Safe redirects | The ```?next=``` login redirect only accepts same-site paths |
+| Secret handling | Keys and credentials live in a git-ignored ```.env``` file |
 
 ## Tech stack
 
 Flask, PostgreSQL, Flask-SQLAlchemy / SQLAlchemy, Flask-Login, Flask-WTF/WTForms, Flask-Talisman, PyOTP, Werkzeug, cryptography, python-dotenv
 
-## Setup (Windows, PowerShell)**
+## Setup (Windows, PowerShell)
 
-Every user sets up their own virtual environment, .env file, and local database. None of these are shared through GitHub
+Every user sets up their own virtual environment, ```.env``` file, and local database. None of these are shared through GitHub
 
 1. Install prerequisites
-- Python 3.13 or newer from python.org (tick "Add python.exe to PATH"). Check which version you're using ```python --version```
-- Git from git-scm.com
-- PostgreSQL from postgresql.org/download/windows. Keep default port 5432 and remember the postgres superuser password you set. Skip Stack Builder at the end of the installer.
-- An authenticator app on your phone (Google Authenticator, Microsoft Authenticator, or Authy) to try the MFA feature
+- **Python 3.13 or newer** from python.org (tick "Add python.exe to PATH"). Check which version you're using ```python --version```
+- **Gi**t from git-scm.com
+- **PostgreSQL** from postgresql.org/download/windows. Keep default port ```5432``` and remember the ```postgres``` superuser password you set. Skip Stack Builder at the end of the installer.
+- **An authenticator app** on your phone (Google Authenticator, Microsoft Authenticator, or Authy) to try the MFA feature
 
 2. Clone the repo
 ```bash
@@ -43,14 +43,14 @@ git clone https://github.com/127v134/CS152-User-Authentication.git
 cd CS152-User-Authentication
 git checkout main
 ```
-4. Create and activate the virtual environment
+3. Create and activate the virtual environment
 ```bash
 python -m venv venv
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 venv/Scripts/Activate.ps1
 ```
 
-You should see (venv) at the start of your prompt. The venv/ folder is in .gitignore and is never committed.
+You should see (```venv```) at the start of your prompt. The ```venv/``` folder is in ```.gitignore``` and is never committed.
 
 4. Install the packages
 ```bash
@@ -70,16 +70,18 @@ CREATE USER appuser WITH PASSWORD '<password>';
 CREATE DATABASE secureapp OWNER appuser;
 ```
 
-You can always change the password using this command: ```postgresql ALTER USER appuser WITH PASSWORD '<new-password>'; ```
+You can always change the password using this command: ```ALTER USER appuser WITH PASSWORD '<new-password>'; ```
 
 Confirm the login in SQL Shell (psql) with database ```sql secureapp``` and user ```sql appuser```. A ```sql secureapp=> ``` prompt confirms that it works correctly.
 
 6. Create your ```.env``` file
 In the project root (next to requirements.txt) create a file named ```.env``` :
+```bash
 APP_ENV=development
 SECRET_KEY=<your-generated-secret-key>
 FERNET_KEY=<your-fernet-key>
 DATABASE_URL=postgresql+psycopg2://appuser:<your-password>@localhost:5432/secureapp
+```
 
 Generate your own ```SECRET_KEY```:
 ```python
@@ -110,12 +112,24 @@ DB result: 1
 ```
 
 8. Run the tests
+   
 ```python -m unittest discover -s tests -v```
 
 9. Run the app
+
 ```python run.py```
 Then open http://127.0.0.1:5000
 
+## Using the app
+| Page | URL | Visibility |
+| --- | --- | --- |
+| Home | ```/``` | Everyone |
+| Register | ```/register``` | Anyone not logged in
+| Log in | ```/login``` | Anyone not logged in
+| User page | ```/user``` | Logged in users |
+| Admin page | ```/admin``` | Admins only (403 error for everyone else or login page if logged out) |
+| Set up MFA | ```/mfa/setup``` | Logged in users |
+| MFA code check | ```/mfa/verify``` | Part of login after the password step |
 
 ## Turn on MFA
 1. Log in and click **Set it up** on your user page
@@ -123,6 +137,24 @@ Then open http://127.0.0.1:5000
 3. Enter the 6-digit code from the app to confirm
 
 After the setup, login now has two steps: the password, and the 6-digit code from the app. Codes generate every 30 seconds
+
+## Make an admin
+
+Newly registered accounts are always set to the user role. To promote a user to admin, run this in pgAdmin's Query Tool on the ```secureapp``` database:
+
+```sql
+UPDATE users SET role = 'admin' WHERE username = '<your-name>';
+```
+
+Log out and then log back in afterward to check
+
+## Turn MFA off for a test account
+
+Button doesn't exist yet, so run this in pgAdmin's Query Tool on ```secureapp```:
+
+```sql
+UPDATE users SET mfa_enabled = false, mfa_secret = NULL WHERE username = '<your-name>';
+```
 
 ## Project Structure
 ```
